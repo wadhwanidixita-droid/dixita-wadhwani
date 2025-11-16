@@ -1,0 +1,510 @@
+/* ========================================
+   ROMANTIC QUIZ PAGE - SCROLLABLE FIX
+======================================== */
+
+.page-quiz {
+    background: linear-gradient(135deg, #1a0a2e 0%, #16213e 25%, #0f3460 50%, #533483 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Floating Hearts Background */
+.floating-hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.floating-hearts-bg::before,
+.floating-hearts-bg::after {
+    content: '💕';
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.2;
+    animation: floatUpHearts 15s infinite linear;
+}
+
+.floating-hearts-bg::before {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-hearts-bg::after {
+    content: '💖';
+    left: 80%;
+    animation-delay: 7s;
+}
+
+@keyframes floatUpHearts {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.2;
+    }
+    90% {
+        opacity: 0.2;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Particle Canvas */
+#quizParticleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Quiz Container */
+.quiz-container-romantic {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Quiz Header */
+.quiz-header-romantic {
+    text-align: center;
+    margin-bottom: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 3px solid #ff69b4;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+}
+
+.love-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #8b0000;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(139, 0, 0, 0.3);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 2px 10px rgba(139, 0, 0, 0.3);
+    }
+    to {
+        text-shadow: 0 2px 15px rgba(255, 20, 147, 0.6);
+    }
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* Progress Bar */
+.progress-romantic {
+    margin-top: 20px;
+}
+
+.progress-text {
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.progress-bar-romantic {
+    width: 100%;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.progress-fill-romantic {
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(90deg, #ff1744, #ff69b4, #ff1744);
+    background-size: 200% 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 20px rgba(255, 23, 68, 0.8);
+    animation: shimmerProgress 2s linear infinite;
+}
+
+@keyframes shimmerProgress {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Hearts Progress */
+.hearts-progress {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.heart-dot {
+    font-size: 28px;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+    filter: grayscale(100%);
+}
+
+.heart-dot.active {
+    opacity: 1;
+    filter: grayscale(0%);
+    animation: heartPulse 0.6s ease;
+}
+
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+/* Question Cards - SCROLLABLE */
+.quiz-questions-romantic {
+    position: relative;
+    min-height: auto;
+    max-height: none;
+    overflow: visible;
+    margin-bottom: 40px;
+}
+
+.question-card-romantic {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(135deg, #ffffff 0%, #fff5f7 100%);
+    border: 4px solid #ff1744;
+    border-radius: 30px;
+    padding: 40px 30px;
+    box-shadow: 0 30px 80px rgba(255, 23, 68, 0.5);
+    opacity: 0;
+    display: none;
+    transform: translateX(100px);
+    transition: all 0.5s ease;
+    margin-bottom: 20px;
+}
+
+.question-card-romantic.active {
+    opacity: 1;
+    display: block;
+    transform: translateX(0);
+}
+
+.question-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    background: rgba(255, 105, 180, 0.2);
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.question-text-romantic {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #1a0a2e;
+    margin-bottom: 30px;
+    line-height: 1.4;
+    text-shadow: none;
+}
+
+.question-detail {
+    display: block;
+    font-size: 22px;
+    color: #8b0000;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* Options - SCROLLABLE */
+.options-romantic {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.option-romantic {
+    background: linear-gradient(135deg, #ffffff 0%, #ffe6f0 100%);
+    border: 3px solid #ff69b4;
+    border-radius: 20px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #000;
+    text-align: left;
+    font-weight: 600;
+}
+
+.option-romantic:hover {
+    background: linear-gradient(135deg, #fff0f5 0%, #ffd6e7 100%);
+    border-color: #ff1744;
+    transform: translateX(10px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(255, 23, 68, 0.4);
+}
+
+.option-romantic .emoji {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.option-romantic .text {
+    color: #000;
+    font-weight: 600;
+}
+
+.option-romantic.correct {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border-color: #28a745;
+    animation: correctPulse 0.6s ease;
+}
+
+.option-romantic.correct .text {
+    color: #155724;
+    font-weight: 700;
+}
+
+.option-romantic.wrong {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    border-color: #dc3545;
+    animation: wrongShake 0.5s ease;
+}
+
+.option-romantic.wrong .text {
+    color: #721c24;
+    font-weight: 700;
+}
+
+.option-romantic.disabled {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+@keyframes correctPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* Modals - SCROLLABLE */
+.modal-romantic {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    backdrop-filter: blur(10px);
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.modal-content-romantic {
+    background: linear-gradient(135deg, #ffffff 0%, #fff0f5 100%);
+    border: 5px solid #ff1744;
+    border-radius: 30px;
+    padding: 60px 50px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 30px 90px rgba(255, 23, 68, 0.6);
+    animation: modalSlideIn 0.6s ease;
+    margin: auto;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-icon-romantic {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.heart-burst {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    animation: heartBurst 0.8s ease;
+}
+
+.heart-burst span {
+    animation: heartFloat 1s ease infinite alternate;
+}
+
+.heart-burst span:nth-child(1) { animation-delay: 0s; }
+.heart-burst span:nth-child(2) { animation-delay: 0.1s; }
+.heart-burst span:nth-child(3) { animation-delay: 0.2s; }
+.heart-burst span:nth-child(4) { animation-delay: 0.3s; }
+.heart-burst span:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes heartFloat {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+.sad-emoji {
+    font-size: 80px;
+    animation: sadShake 1s ease infinite;
+}
+
+@keyframes sadShake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+.modal-content-romantic h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #8b0000;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 5px rgba(139, 0, 0, 0.2);
+}
+
+.modal-content-romantic p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #000;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+.modal-btn-romantic {
+    background: linear-gradient(135deg, #ff1744 0%, #f50057 100%);
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    padding: 18px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 23, 68, 0.5);
+    transition: all 0.3s ease;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.modal-btn-romantic:hover {
+    transform: scale(1.08);
+    box-shadow: 0 15px 40px rgba(255, 23, 68, 0.7);
+}
+
+.modal-btn-romantic.retry {
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1744 100%);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .page-quiz {
+        padding: 20px 15px;
+    }
+    
+    .love-title h1 { 
+        font-size: 32px; 
+    }
+    
+    .subtitle { 
+        font-size: 16px; 
+    }
+    
+    .question-text-romantic { 
+        font-size: 22px; 
+    }
+    
+    .question-detail { 
+        font-size: 18px; 
+    }
+    
+    .option-romantic { 
+        font-size: 17px; 
+        padding: 15px 20px; 
+    }
+    
+    .option-romantic .emoji { 
+        font-size: 28px; 
+    }
+    
+    .quiz-header-romantic { 
+        padding: 20px 15px; 
+        margin-bottom: 30px;
+    }
+    
+    .question-card-romantic { 
+        padding: 30px 20px; 
+    }
+    
+    .modal-content-romantic { 
+        padding: 40px 25px; 
+        max-width: 95%; 
+    }
+    
+    .modal-content-romantic h2 { 
+        font-size: 28px; 
+    }
+    
+    .modal-content-romantic p {
+        font-size: 18px;
+    }
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}

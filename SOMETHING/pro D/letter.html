@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 My Love Letter</title>
+     <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="letter.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body class="page-letter">
+    <div class="grain-overlay"></div>
+    
+    
+    <!-- Music Control -->
+    <button class="music-orb" onclick="toggleMusic()" id="musicOrb">
+        <svg class="music-icon" viewBox="0 0 24 24" fill="none">
+            <path d="M9 18V5L21 3V16M9 18C9 19.6569 7.65685 21 6 21C4.34315 21 3 19.6569 3 18C3 16.3431 4.34315 15 6 15C7.65685 15 9 16.3431 9 18ZM21 16C21 17.6569 19.6569 19 18 19C16.3431 19 15 17.6569 15 16C15 14.3431 16.3431 13 18 13C19.6569 13 21 14.3431 21 16Z" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="music-pulse"></span>
+    </button>
+
+    <!-- Letter Scene -->
+    <div class="letter-luxury-scene">
+        <!-- Decorative Elements -->
+        <div class="letter-decoration top-left">
+            <svg viewBox="0 0 200 200" class="decor-svg">
+                <path d="M10,50 Q30,30 50,50 T90,50" stroke="#d4af37" fill="none" stroke-width="2" opacity="0.3"/>
+            </svg>
+        </div>
+        <div class="letter-decoration top-right">
+            <svg viewBox="0 0 200 200" class="decor-svg">
+                <path d="M190,50 Q170,30 150,50 T110,50" stroke="#d4af37" fill="none" stroke-width="2" opacity="0.3"/>
+            </svg>
+        </div>
+
+        <!-- Main Letter Container -->
+        <div class="letter-parchment">
+            <!-- Wax seal at top -->
+            <div class="parchment-seal">
+                <div class="seal-wax">
+                    <svg viewBox="0 0 100 100" class="seal-svg">
+                        <circle cx="50" cy="50" r="45" fill="#8b0000"/>
+                        <path d="M50,20 L60,40 L80,45 L65,60 L68,80 L50,70 L32,80 L35,60 L20,45 L40,40 Z" fill="#d4af37"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Letter Header -->
+            <div class="letter-header-luxury">
+                <div class="date-stamp-luxury">November 13, 2025</div>
+                <h1 class="letter-greeting">My Dearest Love</h1>
+                <div class="flourish-divider">
+                    <svg viewBox="0 0 200 20">
+                        <path d="M0,10 Q50,0 100,10 T200,10" stroke="#8b0000" fill="none" stroke-width="1"/>
+                        <circle cx="100" cy="10" r="3" fill="#8b0000"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Letter Content -->
+            <div class="letter-body-luxury">
+                <p class="para-luxury first-para">
+                    <span class="drop-cap">H</span>ello partner… time mile toh padh lena.
+Tumse baat na ho toh din अधूरा sa lagta hai.
+Distance sirf km mein hai, feelings toh same hi hain.
+                </p>
+
+                <p class="para-luxury">
+                    Miss you more than I say
+I love how you make me feel — seen, chosen, valued, and secretly blushing all at the same time. Apki presence mere liye kisi background music jaisi hai, jo har moment ko thoda aur magical bana deti hai. 
+                </p>
+
+                <p class="para-luxury">
+                    You know kunal, some people come into your life like a calm breeze… and some enter like a whole movie scene — dramatic, unforgettable, and straight to the heart. And you? You’re both. Kabhi tumhari teasing mujhe heroine wala gussa dilati hai, kabhi tumhari care mujhe pura soft bana deti hai...
+ Chalo abh shayari padhlo bhot hua
+                </p>
+
+                <p class="para-luxury highlight-para">
+                    "Aap door ho, par apki baatein paas si lagti hain,
+Har raat apki yaadein mere aas paas si lagti hain,
+Kya kami reh gayi jo ap mere saamne nahi,
+Par long distance mein bhi apki vibes khas si lagti hain..."
+                </p>
+
+                <p class="para-luxury">
+                    Tumhara chocolate ka obsession, tumhari silly jokes, tumhare saath late night conversations - ye sab memories mere liye treasure hai. Har pal jo humne saath guzara hai, wo ek sone ka sikka hai jo main apne dil ke khazane mein sambhaal kar rakhti hoon.
+                </p>
+
+                <p class="para-luxury">
+                    May not know how to express my love the way you expect, but trust me… I love you more than anything, more than words will ever show. My feelings for you are real, steady, and deeper than I say...
+                </p>
+
+                <p class="para-luxury final-para">
+                    We fight, we get angry, we misunderstand… but we always come back and fix it. And that’s how I know what we have is strong — because we stay, even when it’s not easy.
+                </p>
+            </div>
+
+            <!-- Signature -->
+            <div class="letter-signature-luxury">
+                <p class="signature-line">With all my love and devotion,</p>
+                <p class="signature-name">Your Forever Person</p>
+                <div class="signature-heart">💕</div>
+            </div>
+
+            <!-- Call to Action -->
+            <button class="next-luxury-btn" onclick="goToCountdown()" 
+    style="background-color:#d6007f; color:white;">
+    
+    <span class="btn-text" style="color:white;">
+        BTW Mujhe kuch or bhe Btana hai...
+    </span>
+
+    <div class="btn-shine"></div>
+
+    <svg class="btn-arrow-icon" viewBox="0 0 24 24" fill="none" 
+        style="color:white;">
+        <path d="M5 12H19M19 12L12 5M19 12L12 19" 
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+</button>
+
+        </div>
+
+        <!-- Floating Rose Petals -->
+        <div class="petals-container" id="petalsContainer"></div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="romantic-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="vignette"></div>
+    <script src="script.js"></script>
+</body>
+</html>

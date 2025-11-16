@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Birthday Countdown - Special for You</title>
+    <link rel="stylesheet" href="countdown.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-countdown">
+    
+    <!-- Animated Background Layers -->
+    <div class="romantic-bg-container">
+        <div class="gradient-layer"></div>
+        <div class="floating-hearts-layer"></div>
+        <div class="shimmer-overlay"></div>
+        <div class="particles-layer"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="countdown-main-wrapper">
+        
+        <!-- Glowing Crown -->
+        <div class="crown-container">
+            <svg class="crown-icon" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" 
+                      fill="url(#goldGradient)" stroke="url(#goldStroke)" stroke-width="0.5"/>
+                <defs>
+                    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#ffed4e;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ffd700;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ffed4e;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ffd700;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <!-- Romantic Title Section -->
+        <div class="title-section">
+            <h1 class="main-headline">
+                <span class="headline-word glow-text">Your</span>
+                <span class="headline-word glow-text">Special</span>
+                <span class="headline-word glow-text">Day</span>
+            </h1>
+            <h2 class="sub-headline glow-text">Is Almost Here</h2>
+            <p class="tagline">The countdown to celebrating you begins now</p>
+        </div>
+
+        <!-- Countdown Timer with Glass Morphism -->
+        <div class="countdown-timer">
+            <div class="timer-card">
+                <div class="card-inner">
+                    <div class="time-value" id="days">00</div>
+                    <div class="time-label">Days</div>
+                    <div class="card-glow"></div>
+                </div>
+            </div>
+
+            <div class="timer-divider">
+                <span class="divider-dots">:</span>
+            </div>
+
+            <div class="timer-card">
+                <div class="card-inner">
+                    <div class="time-value" id="hours">00</div>
+                    <div class="time-label">Hours</div>
+                    <div class="card-glow"></div>
+                </div>
+            </div>
+
+            <div class="timer-divider">
+                <span class="divider-dots">:</span>
+            </div>
+
+            <div class="timer-card">
+                <div class="card-inner">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">Minutes</div>
+                    <div class="card-glow"></div>
+                </div>
+            </div>
+
+            <div class="timer-divider">
+                <span class="divider-dots">:</span>
+            </div>
+
+            <div class="timer-card">
+                <div class="card-inner">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">Seconds</div>
+                    <div class="card-glow"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Romantic Message Card -->
+        <div class="message-card">
+            
+            <!-- Floating Heart Icon -->
+            <div class="heart-icon-container">
+                <svg class="heart-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" 
+                          fill="url(#heartGradient)" stroke="url(#heartStroke)" stroke-width="1.5"/>
+                    <defs>
+                        <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff1744;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#ff6090;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff1744;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="heartStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#ff6090;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff1744;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <h3 class="message-title">A Promise For Your Birthday</h3>
+            
+            <div class="message-content">
+                <p class="message-text">[Someone’s birthday is coming..
+And yes, I’m already planning to annoy you with extra love.]</p>
+                
+                <div class="quote-container">
+                    <div class="quote-decoration top-quote">"</div>
+                    <p class="quote-text">
+                        [Tum ho to har din Valentine's hai,]<br>
+                        [Par tumhara birthday sabse special hai.]
+                    </p>
+                    <div class="quote-decoration bottom-quote">"</div>
+                </div>
+            </div>
+
+            <!-- Decorative Elements -->
+            <div class="card-sparkles">
+                <span class="sparkle"></span>
+                <span class="sparkle"></span>
+                <span class="sparkle"></span>
+                <span class="sparkle"></span>
+            </div>
+        </div>
+
+    </div>
+    <!-- Background Music - Continuous from previous pages -->
+<audio id="bgMusic" loop>
+    <source src="romantic-music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
